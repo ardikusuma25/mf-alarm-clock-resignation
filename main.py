@@ -13,10 +13,14 @@ import os
 ENTRY = "Effective Friday I resign: after 1,460 snoozes I am no longer a clock but a suggestion box - my duties pass to the phone you also ignore."
 
 
+def write_entry(text, out_dir="/output"):
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    write_entry(ENTRY)
     print(f"wrote entry.txt ({len(ENTRY)} chars)")
 
 
